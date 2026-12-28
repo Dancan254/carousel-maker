@@ -1,0 +1,18 @@
+{
+  "name": "carousel-maker",
+  "owner": {
+    "name": "Dancan254",
+    "url": "https://github.com/Dancan254"
+  },
+  "metadata": {
+    "description": "Customizable carousel maker skill for Claude Code and Kimi Code",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "carousel-maker",
+      "source": "./",
+      "description": "Make customizable carousels (1080x1350 PNGs and LinkedIn PDFs) with your own colours, handle and photos."
+    }
+  ]
+}

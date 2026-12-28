@@ -1,0 +1,19 @@
+{
+  "name": "carousel-maker",
+  "displayName": "Carousel Maker",
+  "version": "1.1.0",
+  "description": "Make customizable carousels (1080x1350 PNGs and LinkedIn PDFs) with your own colours, handle and photos.",
+  "author": {
+    "name": "Dancan254"
+  },
+  "homepage": "https://github.com/Dancan254/carousel-maker",
+  "repository": "https://github.com/Dancan254/carousel-maker",
+  "license": "MIT",
+  "keywords": [
+    "carousel",
+    "instagram",
+    "linkedin",
+    "social-media",
+    "design"
+  ]
+}

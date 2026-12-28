@@ -9,22 +9,24 @@ One topic becomes a clean carousel that teaches one useful idea. Works with any 
 
 ## Customize first (once per brand)
 
-Everything brand-specific lives in `assets/brand.json`:
+By default brand settings live in `assets/brand.json` next to this `SKILL.md`:
 
 - `handle`: the handle printed at the top of each slide. A post JSON can also pass `"handle"` to override it once.
 - `colors`: eight colour slots (`ink`, `mid`, `lime`, `cream`, `coral`, `yellow`, `violet`, `sky`). Change the hex values to match any palette. Text contrast adjusts automatically, and slide code uses these slot names.
 - `background_order`: the slots slides rotate through unless a slide sets `"background"`.
-- `poses`: photo cutouts for the `cover` and `cta` slides, with position (`left`, `top`, `width`) and tag slots. Put transparent PNGs in `assets/photos/`. Set `"pose": "none"` on a slide (or `"poses": {}` in `brand.json`) for photo-free carousels.
+- `poses`: photo cutouts for the `cover` and `cta` slides, with position (`left`, `top`, `width`) and tag slots. Put transparent PNGs in `assets/photos/` (or point optional `"photos_dir"` at another folder). Set `"pose": "none"` on a slide (or `"poses": {}` in `brand.json`) for photo-free carousels.
+
+If the skill was installed as a plugin, prefer a copy of `brand.json` outside the plugin folder and pass it with `--brand` when rendering, so plugin updates don't overwrite the user's customizations.
 
 ## Workflow
 
 1. **Find the idea.** Take it from what the user gave you: a repo, an article, a video, a question. Write it as one question or claim a reader would say out loud. If they gave no topic, offer three and let them pick.
-2. **Write the slides as JSON.** Read `references/slides.md` for the fields, and start from the closest file in `examples/`. A carousel is 2–10 slides: `cover`, body slides (`answer`, `step`), and a `cta`.
-3. **Render** (paths are relative to this folder):
+2. **Write the slides as JSON.** Read `references/slides.md` (in the `references/` folder next to this `SKILL.md`) for the fields, and start from the closest file in `examples/`. A carousel is 2–10 slides: `cover`, body slides (`answer`, `step`), and a `cta`.
+3. **Render.** Resolve `<skill-dir>` below to the absolute path of the folder containing this `SKILL.md`:
    ```bash
-   python3 scripts/render.py post.json --out out/my-post
+   python3 <skill-dir>/scripts/render.py post.json --out out/my-post
    ```
-   It needs `pip install playwright pillow && playwright install chromium`. If it lists layout problems, cut words and render again. Don't shrink the minimum type sizes, because people read these on phones.
+   Add `--brand /path/to/brand.json` if the user keeps their custom brand file outside the skill folder. It needs `pip install playwright pillow && playwright install chromium`. If it lists layout problems, cut words and render again. Don't shrink the minimum type sizes, because people read these on phones.
 4. **Look at `*-preview.png`** before you show it. Check for text over the face, a nearly empty slide, and two slides that look the same.
 5. **Write the caption** for Instagram and LinkedIn from `references/strategy.md`.
 6. **Hand over** the PNGs, the `*-linkedin.pdf` (for LinkedIn's document-post upload), the preview, and the captions. Don't post anything yourself unless the user has seen that exact carousel and said yes.

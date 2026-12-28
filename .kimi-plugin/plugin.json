@@ -1,0 +1,19 @@
+{
+  "$schema": "https://kimi.com/schemas/kimi.plugin.schema.json",
+  "name": "carousel-maker",
+  "version": "1.1.0",
+  "description": "Make customizable carousels (1080x1350 PNGs and LinkedIn PDFs) with your own colours, handle and photos.",
+  "keywords": [
+    "carousel",
+    "instagram",
+    "linkedin",
+    "social-media",
+    "design"
+  ],
+  "author": "Dancan254",
+  "homepage": "https://github.com/Dancan254/carousel-maker",
+  "interface": {
+    "displayName": "Carousel Maker",
+    "shortDescription": "Customizable carousels with your own colours, handle and photos"
+  }
+}

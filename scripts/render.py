@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Render a carousel from JSON into 1080x1350 PNGs, a LinkedIn PDF and a preview sheet.
 
-  python3 render.py post.json --out out/my-post
+  python3 render.py post.json --out out/my-post [--brand my-brand.json]
 
-Colours, handle and photo poses come from assets/brand.json next to this script.
+Colours, handle and photo poses come from assets/brand.json next to this script,
+or from a custom file passed with --brand (which may also set "photos_dir").
 Exits 1 and names the slide if text doesn't fit or a rule is broken.
 Needs: pip install playwright pillow && playwright install chromium
 """
 import argparse, html, json, pathlib, re, shutil, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BRAND = json.loads((ROOT / "assets/brand.json").read_text(encoding="utf-8"))
+BRAND_PATH = (ROOT / "assets/brand.json").resolve()
+BRAND = json.loads(BRAND_PATH.read_text(encoding="utf-8"))
 C = BRAND["colors"]
 MONO = "font-family:'JetBrains Mono',monospace"
 
@@ -148,7 +150,10 @@ def pose_of(s, default=None):
     if name not in BRAND["poses"]:
         raise PostError(f"unknown pose '{name}'; use one of {', '.join(BRAND['poses'])} or 'none'")
     p = BRAND["poses"][name]
-    path = ROOT / "assets" / "photos" / p["file"]
+    pdir = pathlib.Path(BRAND["photos_dir"]).expanduser() if BRAND.get("photos_dir") else ROOT / "assets" / "photos"
+    if not pdir.is_absolute():
+        pdir = BRAND_PATH.parent / pdir
+    path = pdir.resolve() / p["file"]
     if not path.is_file():
         raise PostError(f"photo not found: {path}")
     return p, path.as_uri()
@@ -272,10 +277,19 @@ def check_post(post):
 
 
 def main():
+    global BRAND, C, BRAND_PATH
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("post", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("out"))
+    ap.add_argument("--brand", type=pathlib.Path, help="custom brand.json (overrides bundled assets/brand.json)")
     a = ap.parse_args()
+    if a.brand:
+        try:
+            BRAND_PATH = a.brand.resolve()
+            BRAND = json.loads(BRAND_PATH.read_text(encoding="utf-8"))
+            C = BRAND["colors"]
+        except (OSError, KeyError, ValueError) as e:
+            sys.exit(f"Cannot load brand file {a.brand}: {e}")
     try:
         from PIL import Image
         from playwright.sync_api import sync_playwright
