@@ -1,0 +1,225 @@
+{
+  "slug": "start-backend-with-java",
+  "slides": [
+    {
+      "type": "cover",
+      "pose": "think",
+      "small": "Can I start backend with",
+      "big": "Java?",
+      "sticker": "5 steps, in order",
+      "tags": [
+        {
+          "text": "Python?",
+          "color": "sky"
+        },
+        {
+          "text": "Node?",
+          "color": "yellow"
+        },
+        {
+          "text": "Go?",
+          "color": "violet"
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "big": "Yes.",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Every backend does the same five jobs. The language is just how you write them down."
+        },
+        {
+          "kind": "chips",
+          "items": [
+            "Take a request",
+            "Check who sent it",
+            "Read and save data",
+            "Do slow work later",
+            "Say what broke"
+          ]
+        }
+      ],
+      "foot": {
+        "text": "Learn them once in Java and every other stack gets easier."
+      }
+    },
+    {
+      "type": "step",
+      "number": 1,
+      "title": "Learn Java and SQL together",
+      "blocks": [
+        {
+          "kind": "code",
+          "label": "Total per month, in Java",
+          "code": "txns.stream().collect(\n  groupingBy(Txn::month,\n    summingInt(Txn::amount)));"
+        },
+        {
+          "kind": "code",
+          "label": "Total per month, in SQL",
+          "color": "sky",
+          "code": "SELECT month, SUM(amount)\nFROM txns\nGROUP BY month;"
+        },
+        {
+          "kind": "lead",
+          "text": "Same question, two tools."
+        }
+      ],
+      "foot": {
+        "text": "Try it: total your own bank statement by month."
+      }
+    },
+    {
+      "type": "step",
+      "number": 2,
+      "title": "Build one\nreal API",
+      "blocks": [
+        {
+          "kind": "flow",
+          "items": [
+            {
+              "title": "App",
+              "text": "asks"
+            },
+            {
+              "title": "Controller",
+              "text": "listens"
+            },
+            {
+              "title": "Service",
+              "text": "decides"
+            },
+            {
+              "title": "Postgres",
+              "text": "remembers"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "label": "Spring Boot",
+          "code": "@GetMapping(\"/orders/{id}\")\nOrder one(@PathVariable Long id) {\n  return orders.findById(id)\n      .orElseThrow();\n}"
+        },
+        {
+          "kind": "lead",
+          "text": "A missing order gives a 500. Make it a 404."
+        }
+      ],
+      "foot": {
+        "text": "Try it: add paging, input checks and clear errors.",
+        "note": "Free: spring.io/guides"
+      }
+    },
+    {
+      "type": "step",
+      "number": 3,
+      "title": "Learn what tutorials skip",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Payment providers can send the same event twice. Your code has to count it once."
+        },
+        {
+          "kind": "code",
+          "label": "Save the event ID first",
+          "code": "INSERT INTO events (id)\nVALUES ('evt_81')\nON CONFLICT DO NOTHING;"
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "1 row",
+            "text": "First time. Ship the order.",
+            "color": "lime"
+          },
+          "right": {
+            "title": "0 rows",
+            "text": "Seen before. Ignore it.",
+            "color": "coral"
+          }
+        }
+      ],
+      "foot": {
+        "text": "Try it: call your own webhook twice and ship once."
+      }
+    },
+    {
+      "type": "step",
+      "number": 4,
+      "title": "Ship it to\nreal users",
+      "blocks": [
+        {
+          "kind": "checks",
+          "items": [
+            {
+              "title": "Test on a real Postgres",
+              "text": "Testcontainers starts one for each test run"
+            },
+            {
+              "title": "Package it with Docker",
+              "text": "Same setup on your laptop and the server"
+            },
+            {
+              "title": "Log every failure",
+              "text": "What broke, for which request, and when"
+            },
+            {
+              "title": "Give it a public link",
+              "text": "Then ask one friend to try to break it"
+            }
+          ]
+        }
+      ],
+      "foot": {
+        "text": "One small app online teaches more than five on your laptop."
+      }
+    },
+    {
+      "type": "step",
+      "number": 5,
+      "title": "Then make\nit fast",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "System design makes sense once something is actually slow. Climb one step at a time."
+        },
+        {
+          "kind": "stairs",
+          "items": [
+            {
+              "title": "Measure",
+              "text": "Find the slow part first"
+            },
+            {
+              "title": "Index",
+              "text": "Help the query find its rows"
+            },
+            {
+              "title": "Cache",
+              "text": "Keep hot data close"
+            },
+            {
+              "title": "Queue",
+              "text": "Move slow work out of the request"
+            }
+          ]
+        }
+      ],
+      "foot": {
+        "text": "Try it: load a million rows and fix one slow query."
+      }
+    },
+    {
+      "type": "cta",
+      "title": "Start with\nstep 1.",
+      "text": "Save this carousel, then build step 1 in a fresh repo today.",
+      "recap": [
+        "Java + SQL",
+        "One real API",
+        "The skipped parts",
+        "Ship it",
+        "Make it fast"
+      ]
+    }
+  ]
+}

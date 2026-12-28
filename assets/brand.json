@@ -1,0 +1,20 @@
+{
+  "handle": "@yourhandle",
+  "colors": {
+    "ink": "#10231A",
+    "mid": "#315F46",
+    "lime": "#C5F277",
+    "cream": "#F3F7EE",
+    "coral": "#FF6B4A",
+    "yellow": "#FFC93C",
+    "violet": "#B9A5FF",
+    "sky": "#8FD8FF"
+  },
+  "background_order": ["coral", "cream", "sky", "yellow", "lime", "violet"],
+  "banned_words": [],
+  "poses": {
+    "think": {"file": "think.png", "left": -40, "top": 96, "width": 900, "tags": [{"right": 152, "top": 150, "turn": -6}, {"right": 43, "top": 296, "turn": 5}, {"right": 228, "top": 432, "turn": -4}]},
+    "smile": {"file": "smile.png", "left": 0, "top": 96, "width": 1080, "tags": [{"left": 64, "top": 220, "turn": -6}, {"right": 60, "top": 190, "turn": 5}, {"right": 60, "top": 360, "turn": -5}]},
+    "shock": {"file": "shock.png", "left": 0, "top": 150, "width": 1080, "tags": [{"left": 44, "top": 425, "turn": -7, "size": 58}, {"right": 50, "top": 110, "turn": 6}]}
+  }
+}

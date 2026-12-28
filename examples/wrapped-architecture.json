@@ -1,0 +1,201 @@
+{
+  "slug": "safaricom-wrapped",
+  "slides": [
+    {
+      "type": "cover",
+      "pose": "smile",
+      "background": [
+        "sky",
+        "violet"
+      ],
+      "block": "cream",
+      "small": "How I\u2019d build Safaricom",
+      "big": "Wrapped",
+      "note": "The work starts in January, not on December 31.",
+      "tags": [
+        {
+          "text": "Kafka",
+          "color": "yellow"
+        },
+        {
+          "text": "Spark",
+          "color": "lime"
+        },
+        {
+          "text": "SQL",
+          "color": "coral"
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "big": "Nope.",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Nobody sits down on December 31 to add up everyone\u2019s year. Here\u2019s how I\u2019d do it instead."
+        },
+        {
+          "kind": "chips",
+          "items": [
+            "Collect",
+            "Group",
+            "Save",
+            "Tell a story",
+            "Serve"
+          ]
+        }
+      ],
+      "foot": {
+        "text": "My own design, not Safaricom\u2019s real architecture."
+      }
+    },
+    {
+      "type": "step",
+      "number": 1,
+      "title": "Collect as\nit happens",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Every payment, call and bundle becomes one small event the moment it happens."
+        },
+        {
+          "kind": "code",
+          "label": "One event",
+          "code": "{\n  \"customer\": 4821,\n  \"type\": \"SEND_MONEY\",\n  \"amount\": 500,\n  \"at\": \"2026-03-14T18:02:11Z\"\n}"
+        },
+        {
+          "kind": "lead",
+          "text": "Kafka can keep them in order, all year."
+        }
+      ],
+      "foot": {
+        "text": "No event in March means nothing to show in December."
+      }
+    },
+    {
+      "type": "step",
+      "number": 2,
+      "title": "Group by customer",
+      "blocks": [
+        {
+          "kind": "code",
+          "label": "The query behind most of it",
+          "code": "SELECT customer,\n       COUNT(*)    AS times,\n       SUM(amount) AS sent\nFROM events\nWHERE type = 'SEND_MONEY'\nGROUP BY customer;"
+        },
+        {
+          "kind": "lead",
+          "text": "Spark runs the same idea across many machines, so it can finish before the big day."
+        }
+      ],
+      "foot": {
+        "text": "Most of a Wrapped is COUNT, SUM, MAX and GROUP BY."
+      }
+    },
+    {
+      "type": "step",
+      "number": 3,
+      "title": "Save the answer once",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "This is the decision that makes it fast."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Work it out when you tap",
+            "text": "Read a year of rows for every person who opens the app."
+          },
+          "right": {
+            "title": "Work it out before",
+            "text": "Read one saved row. The maths is already done."
+          }
+        },
+        {
+          "kind": "code",
+          "label": "One row per customer",
+          "code": "4821 | 2026 | 312 times | 96,400"
+        }
+      ],
+      "foot": {
+        "text": "If the answer won\u2019t change, don\u2019t work it out twice."
+      }
+    },
+    {
+      "type": "step",
+      "number": 4,
+      "title": "Turn numbers into a story",
+      "blocks": [
+        {
+          "kind": "code",
+          "label": "Plain Java, no AI needed",
+          "code": "String title(int times) {\n  if (times > 300) return \"Daily sender\";\n  if (times > 100) return \"Regular\";\n  return \"Only when needed\";\n}"
+        },
+        {
+          "kind": "lead",
+          "text": "\u201c312 times\u201d is a number. \u201cDaily sender\u201d is something you screenshot and send to a friend."
+        }
+      ],
+      "foot": {
+        "text": "Try it: write three titles for your own year."
+      }
+    },
+    {
+      "type": "step",
+      "number": 5,
+      "title": "Serve it to everyone",
+      "blocks": [
+        {
+          "kind": "flow",
+          "items": [
+            {
+              "title": "App",
+              "text": "asks once"
+            },
+            {
+              "title": "API",
+              "text": "checks login"
+            },
+            {
+              "title": "Cache",
+              "text": "hot rows"
+            },
+            {
+              "title": "Database",
+              "text": "saved rows"
+            }
+          ]
+        },
+        {
+          "kind": "lead",
+          "text": "Everyone opens it on the same day, so each tap has to be tiny."
+        },
+        {
+          "kind": "chips",
+          "items": [
+            "One request",
+            "One row",
+            "No maths"
+          ]
+        }
+      ],
+      "foot": {
+        "text": "The hard work was finished before you tapped."
+      }
+    },
+    {
+      "type": "cta",
+      "title": "Now build\nyour own.",
+      "background": "violet",
+      "text": "Save this and try writing the SQL from step 2 yourself.",
+      "recap": [
+        "Collect events",
+        "Group them",
+        "Save once",
+        "Tell a story",
+        "Serve one row"
+      ]
+    }
+  ]
+}
